@@ -35,6 +35,7 @@ My Shortcut Keys for Gmail brings familiar keys to your inbox. Press Delete to d
 ### What it does
 
 - **Familiar keys out of the box.** `delete` (Backspace) deletes the selected or open email, `⌘` `←` archives it and `⌘` `Z` undoes the last action. On Windows and Linux, use `Ctrl` instead of `⌘`.
+- **Select several emails from the keyboard.** Tap `Shift` to set a start point, move with `↑` `↓` to tick every email in between, then delete, archive or run any other shortcut on all of them.
 - **Map any key to any action.** Pick from 24 actions on the settings page: archive, delete, undo, read/unread, spam, star, important, mute, snooze, move, label, reply, reply all, forward, compose, newer/older, back to list, search, and go to Inbox, Sent, Starred or Drafts.
 - **Stays out of your way while you type.** Shortcuts never fire in compose, inline replies, To/Cc fields, the search box or any text field, nor during IME composition such as Japanese input. Holding a key down does not repeat the action.
 - **Settings follow you.** Your key map syncs through your browser account.

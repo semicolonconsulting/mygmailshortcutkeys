@@ -9,6 +9,7 @@
   const emptyEl = document.getElementById('empty');
   const statusEl = document.getElementById('status');
   const enabledEl = document.getElementById('enabled');
+  const rangeEl = document.getElementById('range-select');
 
   let bindings = [];
   let recordingIndex = -1;
@@ -149,8 +150,14 @@
     setStatus(enabledEl.checked ? 'Shortcuts on.' : 'Shortcuts off.');
   });
 
-  ext.storage.sync.get(['enabled', 'bindings']).then((data) => {
+  rangeEl.addEventListener('change', () => {
+    ext.storage.sync.set({ rangeSelect: rangeEl.checked });
+    setStatus(rangeEl.checked ? 'Keyboard selection on.' : 'Keyboard selection off.');
+  });
+
+  ext.storage.sync.get(['enabled', 'bindings', 'rangeSelect']).then((data) => {
     enabledEl.checked = data.enabled !== false;
+    rangeEl.checked = data.rangeSelect !== false;
     bindings = K.normalizeBindings(data.bindings);
     render();
   });
