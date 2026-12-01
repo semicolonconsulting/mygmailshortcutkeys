@@ -17,6 +17,9 @@ DEFAULT SHORTCUTS
 • ⌘ ← (Ctrl+← on Windows and Linux): archive
 • ⌘ Z (Ctrl+Z on Windows and Linux): undo the last action, using Gmail's own Undo
 
+SELECT SEVERAL EMAILS FROM THE KEYBOARD
+Tap Shift to set a start point, move with ↑ ↓ to tick every email in between, then delete, archive or run any other shortcut on all of them at once. Esc clears the selection.
+
 MAKE IT YOURS
 Open the settings page from the toolbar icon to map any key combination to any of 24 Gmail actions:
 archive, delete, undo, mark as read or unread, report spam, star, mark important, mute, snooze, move to, label, reply, reply all, forward, compose, newer or older conversation, back to list, search, and go to Inbox, Sent, Starred or Drafts.
@@ -35,6 +38,9 @@ Tip: a few actions (star, reply, newer/older and others) use Gmail's built-in ke
 Open source: https://github.com/semicolonconsulting/mygmailshortcutkeys
 
 Not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.
+
+## Release notes for 0.2.0 (Firefox "Release notes"; Chrome has no field)
+New: select several emails from the keyboard. Tap Shift to set a start point, move with ↑ ↓ to extend the selection, then delete, archive or run any shortcut on all selected emails. Can be turned off in settings.
 
 ## Category
 - Chrome Web Store: Productivity → Communication (or "Workflow & Planning")

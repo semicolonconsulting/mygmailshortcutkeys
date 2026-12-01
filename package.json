@@ -1,6 +1,6 @@
 {
   "name": "shortcut-keys-for-gmail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Chrome and Firefox extension: customizable shortcut keys for Gmail.",
   "scripts": {

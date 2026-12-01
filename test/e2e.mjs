@@ -99,6 +99,71 @@ await check('holding Delete (key repeat) deletes only one email', async () => {
   assert.deepEqual(await log(), ['delete:m1']);
 });
 
+const ticked = () => page.evaluate(() => window.checkedIds());
+
+await check('tapping Shift ticks the current row as the start point', async () => {
+  await fresh();
+  await page.keyboard.press('Shift');
+  assert.deepEqual(await ticked(), ['r2']);
+});
+
+await check('arrows extend the range from the start point, and shrink it again', async () => {
+  await fresh();
+  await page.keyboard.press('Shift');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  assert.deepEqual(await ticked(), ['r2', 'r3', 'r4']);
+  await page.keyboard.press('ArrowUp');
+  assert.deepEqual(await ticked(), ['r2', 'r3']);
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  assert.deepEqual(await ticked(), ['r1', 'r2']);
+});
+
+await check('Delete then deletes every ticked email and selection ends', async () => {
+  await fresh();
+  await page.keyboard.press('Shift');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Delete');
+  assert.deepEqual(await log(), ['delete:r2,r3']);
+  // Arrows are plain arrows again.
+  await page.keyboard.press('ArrowDown');
+  assert.deepEqual(await ticked(), []);
+});
+
+await check(`${MOD}+ArrowLeft archives every ticked email`, async () => {
+  await fresh();
+  await page.keyboard.press('Shift+ArrowDown');
+  await page.keyboard.press('Shift+ArrowDown');
+  assert.deepEqual(await ticked(), ['r2', 'r3', 'r4']);
+  await page.keyboard.press(`${MOD}+ArrowLeft`);
+  assert.deepEqual(await log(), ['archive:r2,r3,r4']);
+});
+
+await check('Esc unticks the rows the selection ticked, but keeps rows ticked by hand', async () => {
+  await fresh();
+  await page.click('#r5 [role="checkbox"]');
+  await page.keyboard.press('Shift');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await ticked(), ['r5']);
+});
+
+await check('arrows without a Shift tap, and Shift while typing, leave the list alone', async () => {
+  await fresh();
+  await page.keyboard.press('ArrowDown');
+  await page.click('#search');
+  await page.keyboard.press('Shift');
+  await page.keyboard.press('Shift+ArrowDown');
+  assert.deepEqual(await ticked(), []);
+});
+
+await check('Shift used for a capital letter does not start selecting', async () => {
+  await fresh();
+  await page.keyboard.press('Shift+X');
+  assert.deepEqual(await ticked(), []);
+});
+
 const opts = await ctx.newPage();
 await opts.goto(`chrome-extension://${extId}/options/options.html`);
 
@@ -126,6 +191,16 @@ await check('a custom mapping recorded in options works in Gmail right away', as
   await page.keyboard.press('Shift+S');
   // Star has no toolbar button, so it goes through Gmail's own "s" shortcut.
   assert.deepEqual(await log(), ['native:s:115']);
+});
+
+await check('keyboard selection can be turned off in options', async () => {
+  await opts.uncheck('#range-select');
+  await page.waitForTimeout(200);
+  await fresh();
+  await page.keyboard.press('Shift');
+  await page.keyboard.press('Shift+ArrowDown');
+  assert.deepEqual(await ticked(), []);
+  await opts.check('#range-select');
 });
 
 await check('the enable switch turns everything off', async () => {

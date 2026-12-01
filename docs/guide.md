@@ -14,6 +14,21 @@
 | `⌘` `←` | `Ctrl` `←` | Archive |
 | `⌘` `Z` | `Ctrl` `Z` | Undo the last action (clicks Gmail's own Undo) |
 
+## Selecting several emails
+
+1. In the inbox (or any message list), tap `Shift` on its own. The current
+   email is ticked and becomes the start point.
+2. Move with `↑` / `↓` (or `j` / `k`). Every email from the start point to the
+   cursor is ticked; moving back unticks the ones that fall out of the range.
+3. Press any shortcut, such as `delete` or `⌘` `←`, and it applies to all
+   ticked emails.
+
+`Shift` `↑` / `Shift` `↓` starts selecting straight away. `Esc` unticks what the
+selection ticked and ends it; tapping `Shift` again ends it and keeps the ticks.
+Emails you ticked by hand are left alone. The start row is Gmail's keyboard
+cursor (or the highlighted/open row). Turn the feature off on the settings page
+if a lone `Shift` tap gets in your way.
+
 ## Customizing
 
 Click the extension's toolbar icon to open the settings page. Any key combination

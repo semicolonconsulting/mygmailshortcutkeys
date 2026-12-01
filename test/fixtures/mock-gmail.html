@@ -6,6 +6,7 @@
   .hidden-toolbar { display: none; }
   .row.sel { background: #def; }
   #toast { display: none; }
+  [role="checkbox"] { display: inline-block; width: 12px; height: 12px; border: 1px solid #888; }
 </style></head>
 <body>
   <!-- Gmail keeps hidden duplicate toolbars around; these must be ignored. -->
@@ -20,6 +21,16 @@
     <div class="row" id="m2">Message 2</div>
     <div class="row" id="m3">Message 3</div>
   </div>
+  <!-- Gmail-like message list: tr.zA rows with role=checkbox ticks. -->
+  <div role="main">
+    <table id="tl"><tbody>
+      <tr class="zA" id="r1" tabindex="-1"><td><div role="checkbox" aria-checked="false"></div></td><td>Thread 1</td></tr>
+      <tr class="zA btb" id="r2" tabindex="0"><td><div role="checkbox" aria-checked="false"></div></td><td>Thread 2</td></tr>
+      <tr class="zA" id="r3" tabindex="-1"><td><div role="checkbox" aria-checked="false"></div></td><td>Thread 3</td></tr>
+      <tr class="zA" id="r4" tabindex="-1"><td><div role="checkbox" aria-checked="false"></div></td><td>Thread 4</td></tr>
+      <tr class="zA" id="r5" tabindex="-1"><td><div role="checkbox" aria-checked="false"></div></td><td>Thread 5</td></tr>
+    </tbody></table>
+  </div>
   <div role="alert" id="toast">Done. <span id="link_undo" role="link">Undo</span></div>
   <div role="dialog" id="compose">
     <input id="to" aria-label="To">
@@ -29,7 +40,22 @@
     window.log = [];
     let last = null;
     function selected() { return document.querySelector('.row.sel'); }
+    function checkedRows() { return Array.from(document.querySelectorAll('tr.zA.x7')); }
+    window.checkedIds = () => checkedRows().map((r) => r.id);
+    for (const cb of document.querySelectorAll('tr.zA [role="checkbox"]')) {
+      cb.addEventListener('click', () => {
+        const on = cb.getAttribute('aria-checked') !== 'true';
+        cb.setAttribute('aria-checked', String(on));
+        cb.closest('tr').classList.toggle('x7', on);
+      });
+    }
     function act(name) {
+      const many = checkedRows();
+      if (many.length) {
+        log.push(name + ':' + many.map((r) => r.id).join(','));
+        many.forEach((r) => r.remove());
+        return;
+      }
       const row = selected();
       if (!row) return;
       log.push(name + ':' + row.id);
